@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BolitasMP4")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5fa401278f25f6e00cf6b47d6004440abfd05e32")]
 [assembly: System.Reflection.AssemblyProductAttribute("BolitasMP4")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BolitasMP4")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
