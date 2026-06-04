@@ -104,5 +104,35 @@ namespace BolilleroSim
 
             return totalAciertos;
         }
+        // =============================================
+        // CUARTA ITERACIÓN - Parallel + Async
+        // =============================================
+        public async Task<long> SimularParallelAsync(Bolillero bolillero, List<Bolilla> jugada, int cantSimulaciones)
+        {
+            long aciertos = 0;
+            object lockObj = new object();
+
+            // Envolvemos el Parallel.For en un Task.Run para que corra en segundo plano
+            // y no bloquee el hilo que invoca este método (haciéndolo realmente asincrónico)
+            await Task.Run(() =>
+            {
+                Parallel.For(0, cantSimulaciones, () => (Bolillero)bolillero.Clone(), (i, loopState, bolilleroClon) =>
+                {
+                    // Cada hilo trabaja con su propia instancia 'bolilleroClon' de forma segura
+                    if (bolilleroClon.JugarUnaVez(jugada))
+                    {
+                        lock (lockObj)
+                        {
+                            aciertos++;
+                        }
+                    }
+                    return bolilleroClon; // Pasamos el clon a la siguiente iteración del mismo hilo
+                }, 
+                _ => {} // Acción final por hilo (no la necesitamos en este caso)
+                );
+            });
+
+            return aciertos;
+        }
     }
 }
